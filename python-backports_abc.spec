@@ -3,7 +3,7 @@
 
 Name:           python-%{srcname}
 Version:        0.5
-Release:        1
+Release:        2
 Summary:        %{sum}
 
 License:        Python
@@ -11,45 +11,24 @@ URL:            https://pypi.python.org/pypi/backports_abc
 Source0:        https://files.pythonhosted.org/packages/source/b/%{srcname}/%{srcname}-%{version}.tar.gz
 
 BuildArch:      noarch
-BuildRequires:  python2-devel
-BuildRequires:	python3-devel
-BuildRequires:  python-setuptools
-BuildRequires:  python2-setuptools
+BuildRequires:	pkgconfig(python)
+BuildRequires:	python-setuptools
 
 %description
 %{sum}.
-
-%package -n python2-%{srcname}
-Summary:        %{sum}
-
-%description -n python2-%{srcname}
-%{sum}.
-
 
 %prep
 %setup -qn %{srcname}-%{version}
 %autopatch -p1
 
-cp -a . %py2dir
-
 %build
 python setup.py build
-pushd %py2dir
-python2 setup.py build
 
 %install
-python setup.py install --root=%buildroot
-pushd %py2dir
-python2 setup.py install --root=%buildroot
+python setup.py install --root=%{buildroot}
 
 %check
-%{__python2} setup.py test
-%{__python3} setup.py test
-
-
-%files -n python2-%{srcname}
-%doc CHANGES.rst README.rst LICENSE
-%{python2_sitelib}/*
+python setup.py test
 
 %files 
 %doc CHANGES.rst README.rst LICENSE
